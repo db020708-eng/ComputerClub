@@ -110,5 +110,17 @@ public partial class Form1 : Form
 
     private void btnReport_Click(object? sender, EventArgs e)
     {
+        int occupied = 0;
+        for (int i = 0; i < seats.Length; i++)
+        {
+            if (seats[i] != null)
+            {
+                occupied++;
+            }
+        }
+
+        int free = seats.Length - occupied;
+        string message = $"Свободных мест: {free}\nЗанятых мест: {occupied}\nЗавершённых сеансов: {completedSessions}\nВыручка: {totalRevenue} ₽";
+        MessageBox.Show(message, "Отчёт за смену", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 }
