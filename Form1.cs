@@ -37,6 +37,11 @@ public partial class Form1 : Form
         return gridHall.SelectedRows[0].Index;
     }
 
+    private int CalculateCost(int minutes)
+    {
+        return minutes * 2;
+    }
+
     private void btnStart_Click(object? sender, EventArgs e)
     {
         int index = GetSelectedSeatIndex();
@@ -75,6 +80,32 @@ public partial class Form1 : Form
 
     private void btnFinish_Click(object? sender, EventArgs e)
     {
+        int index = GetSelectedSeatIndex();
+        if (index < 0)
+        {
+            MessageBox.Show("Выберите место в зале.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (seats[index] == null)
+        {
+            MessageBox.Show($"Место № {index + 1} свободно. Нельзя завершить несуществующий сеанс.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        int minutes = (int)numMinutes.Value;
+        if (minutes <= 0)
+        {
+            MessageBox.Show("Длительность сеанса должна быть больше нуля.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        int cost = CalculateCost(minutes);
+        completedSessions++;
+        totalRevenue += cost;
+        seats[index] = null;
+        lblPayment.Text = $"{minutes} минут — {cost} ₽";
+        UpdateHall(index);
     }
 
     private void btnReport_Click(object? sender, EventArgs e)
