@@ -39,7 +39,7 @@ public partial class Form1 : Form
 
     private int CalculateCost(int minutes)
     {
-        return minutes * 2;
+        return ((minutes + 14) / 15) * 30;
     }
 
     private void btnStart_Click(object? sender, EventArgs e)
